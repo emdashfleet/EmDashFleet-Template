@@ -90,7 +90,7 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Node.js 26.13.0 bundles npm 11.20.0. The tarball has no hash of its own, so the
+      # Node.js 26.13.1 bundles npm 11.20.0. The tarball has no hash of its own, so the
       # version is read back: a stale or wrong npm fails the job here instead of
       # dropping the deny-by-default of npm 12's allowScripts without a sound.
       - run: npm install --global npm@12.2.2
