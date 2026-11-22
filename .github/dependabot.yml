@@ -29,6 +29,15 @@ updates:
         patterns:
           - emdash
           - "@emdash-cms/*"
+    # TypeScript stays on 6.x: @astrojs/check 0.9.12 peers typescript ^5.0.0 or
+    # ^6.0.0, so a 7.x pull request fails `npm install` with ERESOLVE and takes
+    # template-checks down with it (dev, 2026-11-22). Remove this entry when a
+    # release of @astrojs/check allows typescript 7.
+    # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#ignore-
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
