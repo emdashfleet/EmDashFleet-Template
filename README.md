@@ -50,7 +50,7 @@ Fleet deploys every build with the bindings of its own records of the site, so t
 
 ## Local development
 
-Use the Node.js version of `.nvmrc` and npm 12.2.2.
+Use the Node.js version of `.nvmrc` and npm 12.2.3.
 
 ```sh
 npm ci
