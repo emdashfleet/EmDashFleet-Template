@@ -160,12 +160,12 @@ test("the update artifact is collected into an output directory made afresh", ()
 });
 
 test("fails a global npm install that is missing, unpinned or not read back, in every workflow that installs it", () => {
-	const install = / {6}- run: npm install --global npm@12\.2\.2\n/;
-	const readBack = / {6}- run: test "\$\(npm --version\)" = "12\.2\.2"\n/;
+	const install = / {6}- run: npm install --global npm@12\.2\.3\n/;
+	const readBack = / {6}- run: test "\$\(npm --version\)" = "12\.2\.3"\n/;
 	for (const name of ["fleet-build.yml", "fleet-update.yml", "template-checks.yml"]) {
 		assert.deepEqual(rulesAfter(name, (text) => text.replace(readBack, "")), ["guard-step"], `${name} read-back removed`);
 		assert.deepEqual(rulesAfter(name, (text) => text.replace(readBack, '      - run: test "$(npm --version)" = "12.2.1"\n')), ["guard-step"], `${name} read-back of another version`);
-		assert.deepEqual(rulesAfter(name, (text) => text.replace(readBack, '      - run: test "$(npm --version)" = "12.2.2" || true\n')), ["guard-step"], `${name} read-back with a bypass`);
+		assert.deepEqual(rulesAfter(name, (text) => text.replace(readBack, '      - run: test "$(npm --version)" = "12.2.3" || true\n')), ["guard-step"], `${name} read-back with a bypass`);
 		assert.deepEqual(rulesAfter(name, (text) => text.replace(install, "      - run: npm install --global npm\n")), ["guard-step"], `${name} unpinned install`);
 		assert.deepEqual(rulesAfter(name, (text) => text.replace(install, "")), ["guard-step"], `${name} install removed`);
 		assert.deepEqual(rulesAfter(name, (text) => text.replace(readBack, "      - run: node --version\n$&")), ["guard-step"], `${name} step between install and read-back`);
